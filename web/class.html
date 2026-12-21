@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate Sum</title>
+
+    <style>
+        #error {
+            display: none;
+            color: red;
+            font-size: 12px;
+        }
+
+        #output {
+            margin-top: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <input id="input-number-1" placeholder="number1" type="text">
+
+    <input id="input-number-2" placeholder="number2" type="text">
+
+    <button onclick="inputchfn()">Calculate Sum</button>
+
+    <div id="output">Output</div>
+
+    <div id="error">Both should be numbers</div>
+
+
+    <script>
+
+        function inputchfn() {
+
+            let a = document.getElementById("input-number-1");
+
+            let b = document.getElementById("input-number-2");
+
+            let e = document.getElementById("error");
+
+            let o = document.getElementById("output");
+
+            let pattern = /^[0-9]+$/;
+
+
+            if (pattern.test(a.value) && pattern.test(b.value)) {
+
+                e.style.display = "none";
+
+                let sum = Number(a.value) + Number(b.value);
+
+                o.innerHTML = "Sum = " + sum;
+
+            }
+
+            else {
+
+                e.style.display = "block";
+
+                o.innerHTML = "Output";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
