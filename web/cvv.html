@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diksha Rayamajhi — Engineering Student CV</title>
+  <meta name="description" content="Personal CV webpage of Diksha Rayamajhi, Engineering Student at Sagarmatha Engineering College.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-bg: #F4F6F9;
+      --color-primary: #0F2D59;
+      --color-accent: #D95D24;
+
+      --color-surface: #FFFFFF;
+      --color-sidebar: #F9FAFC;
+      --color-text: #1E293B;
+      --color-muted: #526071;
+      --color-border: #D2DAE5;
+      --color-border-strong: #9AA8BC;
+      --color-grid-line: rgba(15, 45, 89, 0.05);
+
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+      --radius-sm: 4px;
+      --transition-fast: 0.2s ease;
+
+      --space-xs: 0.35rem;
+      --space-sm: 0.65rem;
+      --space-md: 1.15rem;
+      --space-lg: 1.65rem;
+      --space-xl: 2.25rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      background-image:
+        linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      padding: 2.5rem 1.25rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-mono);
+      color: var(--color-primary);
+      line-height: 1.25;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .cv-sheet {
+      max-width: 1040px;
+      margin: 0 auto;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border-strong);
+      box-shadow: 0 12px 32px rgba(15, 45, 89, 0.08);
+    }
+
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding: var(--space-lg) var(--space-xl);
+      border-bottom: 2px solid var(--color-primary);
+      background-color: var(--color-surface);
+    }
+
+    .cv-body {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background-color: var(--color-sidebar);
+      border-right: 1px solid var(--color-border);
+      padding: var(--space-lg) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .main-content {
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .cv-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: 0.9rem var(--space-xl);
+      border-top: 1px solid var(--color-border);
+      background-color: var(--color-sidebar);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--color-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .doc-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--color-accent);
+      margin-bottom: var(--space-xs);
+    }
+
+    .candidate-name {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--color-primary);
+    }
+
+    .candidate-title {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--color-muted);
+      margin-top: 0.2rem;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.4rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--color-primary);
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border-strong);
+      border-radius: 999px;
+      transition: border-color var(--transition-fast);
+    }
+
+    .status-badge:hover {
+      border-color: var(--color-accent);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+    }
+
+    .header-location {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-muted);
+    }
+
+    .photo-section {
+      display: flex;
+      justify-content: center;
+      padding-top: 0.25rem;
+    }
+
+    .photo-frame {
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      border: 2px solid var(--color-primary);
+      outline: 1px dashed var(--color-accent);
+      outline-offset: 6px;
+      overflow: hidden;
+      background-color: var(--color-bg);
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--color-muted);
+      text-align: center;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-primary);
+      margin-bottom: 0.9rem;
+    }
+
+    .section-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--color-border-strong);
+    }
+
+    .sidebar-heading {
+      font-size: 0.76rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .heading-index {
+      color: var(--color-accent);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .heading-text {
+      flex-shrink: 0;
+    }
+
+    .contact-address {
+      font-style: normal;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed var(--color-border);
+    }
+
+    .contact-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-muted);
+    }
+
+    .contact-link,
+    .contact-value {
+      font-size: 0.84rem;
+      color: var(--color-text);
+      word-break: break-word;
+      transition: color var(--transition-fast);
+    }
+
+    .contact-link:hover {
+      color: var(--color-accent);
+    }
+
+    .contact-placeholder {
+      color: var(--color-muted);
+      font-style: italic;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.28rem;
+    }
+
+    .skill-name {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--color-text);
+    }
+
+    .skill-percent {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--color-muted);
+    }
+
+    .skill-bar {
+      width: 100%;
+      height: 8px;
+      border: 1px solid var(--color-border-strong);
+      border-radius: 2px;
+      background-color: var(--color-surface);
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 9%,
+        rgba(15, 45, 89, 0.14) 9%,
+        rgba(15, 45, 89, 0.14) 10%
+      );
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background-color: var(--color-primary);
+      border-right: 2px solid var(--color-accent);
+      transition: background-color var(--transition-fast);
+    }
+
+    .skill-item:hover .skill-fill {
+      background-color: var(--color-accent);
+      border-right-color: var(--color-primary);
+    }
+
+    .skill-fill-65 { width: 65%; }
+    .skill-fill-70 { width: 70%; }
+    .skill-fill-80 { width: 80%; }
+    .skill-fill-85 { width: 85%; }
+    .skill-fill-90 { width: 90%; }
+    .skill-fill-100 { width: 100%; }
+
+    .tag-list,
+    .interest-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag-item,
+    .interest-item {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--color-primary);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0.3rem 0.6rem;
+      transition: border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .tag-item:hover,
+    .interest-item:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      transform: translateY(-1px);
+    }
+
+    .interest-item {
+      font-size: 0.76rem;
+      padding: 0.35rem 0.85rem;
+      background-color: var(--color-sidebar);
+    }
+
+    .summary-text {
+      font-size: 0.94rem;
+      line-height: 1.7;
+      color: var(--color-text);
+      max-width: 68ch;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border-left: 1px solid var(--color-border-strong);
+      padding-left: 1.25rem;
+      margin-left: 0.25rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0.15rem 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: calc(-1.25rem - 5px);
+      top: 0.42rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--color-surface);
+      border: 2px solid var(--color-primary);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .timeline-item:hover::before {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .item-date {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--color-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+
+    .item-subtitle {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--color-muted);
+      margin-top: 0.12rem;
+    }
+
+    .item-detail {
+      font-size: 0.87rem;
+      color: var(--color-text);
+      margin-top: 0.3rem;
+    }
+
+    .detail-list {
+      margin-top: 0.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .detail-list li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: 0.87rem;
+      color: var(--color-text);
+    }
+
+    .detail-list li::before {
+      content: ">";
+      position: absolute;
+      left: 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--color-accent);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 1rem;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-top: 2px solid var(--color-primary);
+      border-radius: var(--radius-sm);
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-border-strong);
+      border-top-color: var(--color-accent);
+      box-shadow: 0 6px 16px rgba(15, 45, 89, 0.08);
+    }
+
+    .project-placeholder {
+      background-color: var(--color-sidebar);
+      border-style: dashed;
+      border-top-style: solid;
+    }
+
+    .project-featured {
+      grid-column: 1 / -1;
+    }
+
+    .project-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .project-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .project-code {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--color-muted);
+      flex-shrink: 0;
+    }
+
+    .project-desc {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--color-text);
+    }
+
+    .tool-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tool-badge {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--color-primary);
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 2px;
+      padding: 0.15rem 0.45rem;
+    }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .achievement-card {
+      padding: 0.9rem;
+      background-color: var(--color-sidebar);
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-accent);
+      border-radius: var(--radius-sm);
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-border-strong);
+    }
+
+    .achievement-card .item-title {
+      font-size: 0.84rem;
+    }
+
+    .achievement-card .item-detail {
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: var(--color-muted);
+    }
+
+    @media (max-width: 900px) {
+      .cv-body {
+        grid-template-columns: 260px minmax(0, 1fr);
+      }
+
+      .cv-header,
+      .main-content,
+      .cv-footer {
+        padding-left: var(--space-lg);
+        padding-right: var(--space-lg);
+      }
+
+      .achievement-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 0.75rem;
+      }
+
+      .cv-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: var(--space-md);
+      }
+
+      .candidate-name {
+        font-size: 1.65rem;
+      }
+
+      .header-meta {
+        align-items: flex-start;
+      }
+
+      .cv-body {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+        padding: var(--space-md);
+      }
+
+      .main-content {
+        padding: var(--space-md);
+      }
+
+      .cv-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+        padding: 0.85rem var(--space-md);
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        background-image: none;
+        padding: 0;
+        font-size: 9pt;
+        line-height: 1.45;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .cv-sheet {
+        max-width: 100%;
+        border: 1px solid var(--color-border-strong);
+        box-shadow: none;
+      }
+
+      .cv-header {
+        padding: 14px 20px;
+      }
+
+      .candidate-name {
+        font-size: 20pt;
+      }
+
+      .cv-body {
+        grid-template-columns: 225px minmax(0, 1fr);
+      }
+
+      .sidebar {
+        padding: 14px 16px;
+        gap: 14px;
+      }
+
+      .photo-frame {
+        width: 112px;
+        height: 112px;
+      }
+
+      .main-content {
+        padding: 14px 20px;
+        gap: 14px;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .achievement-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .project-card,
+      .achievement-card,
+      .timeline-item,
+      .sidebar-section,
+      .content-section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .project-card:hover,
+      .achievement-card:hover,
+      .tag-item:hover,
+      .interest-item:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      .cv-footer {
+        padding: 8px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-sheet">
+
+    <header class="cv-header">
+      <div class="header-identity">
+        <h1 class="candidate-name">Dikshya Rayamajhi</h1>
+        <p class="candidate-title">Computer Engineering Student</p>
+      </div>
+      <div class="header-meta">
+        <span class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          Open to Internships
+        </span>
+        <p class="header-location">Kalanki, Kathmandu</p>
+      </div>
+    </header>
+
+    <div class="cv-body">
+
+      <aside class="sidebar">
+
+        <section class="sidebar-section photo-section" aria-label="Profile Photo">
+          <figure class="photo-frame">
+            <img
+              src="images/imagess.jpeg"
+              alt="A photo of Diksha Rayamajhi as a placeholder"
+              class="profile-photo"
+              width="160"
+              height="160"
+            >
+          </figure>
+        </section>
+
+        <section class="sidebar-section" aria-labelledby="heading-contact">
+          <h2 class="section-heading sidebar-heading" id="heading-contact">
+            <span class="heading-index">A1 .</span>
+            <span class="heading-text">Contact</span>
+          </h2>
+          <address class="contact-address">
+            <ul class="contact-list">
+              <li class="contact-item">
+                <span class="contact-label">Email</span>
+                <a href="mailto:rayamajhidikshya779@gmail.com" class="contact-link">rayamajhidikshya779@gmail.com</a>
+              </li>
+              <li class="contact-item">
+                <span class="contact-label">Phone</span>
+                <a href="tel:9813638879" class="contact-link">9813638879</a>
+              </li>
+              <li class="contact-item">
+                <span class="contact-label">Location</span>
+                <span class="contact-value">Kalanki, Kathmandu</span>
+              </li>
+              <li class="contact-item">
+                <span class="contact-label">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/dikshya-rayamajhi-design/" class="contact-link contact-placeholder" target="_blank" rel="noopener noreferrer">linkedin.com/in/your-link</a>
+              </li>
+              <li class="contact-item">
+                <span class="contact-label">GitHub</span>
+                <a href="https://github.com/Dikshya7-7" class="contact-link contact-placeholder" target="_blank" rel="noopener noreferrer">github.com/your-username</a>
+              </li>
+            </ul>
+          </address>
+        </section>
+
+        <section class="sidebar-section" aria-labelledby="heading-tech-skills">
+          <h2 class="section-heading sidebar-heading" id="heading-tech-skills">
+            <span class="heading-index">A2 .</span>
+            <span class="heading-text">Technical Skills</span>
+          </h2>
+          <ul class="skill-list">
+            <li class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">Python</span>
+                <span class="skill-percent">85%</span>
+              </div>
+              <div class="skill-bar" role="img" aria-label="Python proficiency 85 percent">
+                <div class="skill-fill skill-fill-85"></div>
+              </div>
+            </li>
+            <li class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">OOP Concepts</span>
+                <span class="skill-percent">80%</span>
+              </div>
+              <div class="skill-bar" role="img" aria-label="Object-Oriented Programming proficiency 80 percent">
+                <div class="skill-fill skill-fill-80"></div>
+              </div>
+            </li>
+            <li class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">HTML5 &amp; CSS3</span>
+                <span class="skill-percent">80%</span>
+              </div>
+              <div class="skill-bar" role="img" aria-label="HTML5 and CSS3 proficiency 80 percent">
+                <div class="skill-fill skill-fill-80"></div>
+              </div>
+            </li>
+            <li class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">C / C++ Basics</span>
+                <span class="skill-percent">70%</span>
+              </div>
+              <div class="skill-bar" role="img" aria-label="C and C++ basics proficiency 70 percent">
+                <div class="skill-fill skill-fill-70"></div>
+              </div>
+            </li>
+            <li class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">Git &amp; GitHub</span>
+                <span class="skill-percent">65%</span>
+              </div>
+              <div class="skill-bar" role="img" aria-label="Git and GitHub proficiency 65 percent">
+                <div class="skill-fill skill-fill-65"></div>
+              </div>
+            </li>
+            <li class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">Problem Solving &amp; DSA</span>
+                <span class="skill-percent">65%</span>
+              </div>
+              <div class="skill-bar" role="img" aria-label="Problem Solving and Data Structures proficiency 65 percent">
+                <div class="skill-fill skill-fill-65"></div>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="sidebar-section" aria-labelledby="heading-soft-skills">
+          <h2 class="section-heading sidebar-heading" id="heading-soft-skills">
+            <span class="heading-index">A3 .</span>
+            <span class="heading-text">Soft Skills</span>
+          </h2>
+          <ul class="tag-list">
+            <li class="tag-item">Public Speaking</li>
+            <li class="tag-item">Technical Writing</li>
+            <li class="tag-item">Leadership</li>
+            <li class="tag-item">Teamwork</li>
+            <li class="tag-item">Analytical Thinking</li>
+            <li class="tag-item">Time Management</li>
+          </ul>
+        </section>
+
+        <section class="sidebar-section" aria-labelledby="heading-languages">
+          <h2 class="section-heading sidebar-heading" id="heading-languages">
+            <span class="heading-index">A4 .</span>
+            <span class="heading-text">Languages</span>
+          </h2>
+          <ul class="skill-list">
+            <li class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">Nepali</span>
+                <span class="skill-percent">Native</span>
+              </div>
+              <div class="skill-bar" role="img" aria-label="Nepali native fluency">
+                <div class="skill-fill skill-fill-100"></div>
+              </div>
+            </li>
+            <li class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">Hindi</span>
+                <span class="skill-percent">Fluent</span>
+              </div>
+              <div class="skill-bar" role="img" aria-label="Hindi fluent proficiency">
+                <div class="skill-fill skill-fill-90"></div>
+              </div>
+            </li>
+            <li class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">English</span>
+                <span class="skill-percent">Fluent</span>
+              </div>
+              <div class="skill-bar" role="img" aria-label="English fluent proficiency">
+                <div class="skill-fill skill-fill-90"></div>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+      </aside>
+
+      <main class="main-content">
+
+        <section class="content-section" aria-labelledby="heading-summary">
+          <h2 class="section-heading" id="heading-summary">
+            <span class="heading-index">01 .</span>
+            <span class="heading-text">Profile Summary</span>
+          </h2>
+          <p class="summary-text">
+            Detail-oriented Computer Engineering student at Sagarmatha Engineering College with a strong foundation in Python, object-oriented programming, and clean web fundamentals. Recognized nationally for writing and at the district level for public speaking, bringing clear communication and structured problem-solving to collaborative engineering teams. Actively seeking opportunities to build practical software projects and grow through hands-on internships.
+          </p>
+        </section>
+
+        <section class="content-section" aria-labelledby="heading-education">
+          <h2 class="section-heading" id="heading-education">
+            <span class="heading-index">02 .</span>
+            <span class="heading-text">Education</span>
+          </h2>
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="timeline-header">
+                <h3 class="item-title">Sagarmatha Engineering College</h3>
+                <span class="item-date">Current</span>
+              </div>
+              <p class="item-subtitle">Bachelor in Computer Engineering (BTech)</p>
+              <p class="item-detail">Coursework focused on programming fundamentals, object-oriented design, web application development, and core engineering principles.</p>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-header">
+                <h3 class="item-title">CCRC (Capital College and Research Center)</h3>
+                <span class="item-date">High School</span>
+              </div>
+              <p class="item-subtitle">Higher Secondary Education</p>
+              <p class="item-detail">Built analytical, mathematical, and scientific foundations supporting undergraduate engineering study.</p>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-header">
+                <h3 class="item-title">Bijeshwori Gyan Mandir Sainik Mahavidyalaya</h3>
+                <span class="item-date">School</span>
+              </div>
+              <p class="item-subtitle">Secondary Education</p>
+              <p class="item-detail">Developed academic discipline, leadership habits, and active participation in writing and public speaking.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="heading-experience">
+          <h2 class="section-heading" id="heading-experience">
+            <span class="heading-index">03 .</span>
+            <span class="heading-text">Experience</span>
+          </h2>
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="timeline-header">
+                <h3 class="item-title">Executive Member &mdash; COESIS</h3>
+                <span class="item-date">Present</span>
+              </div>
+              <p class="item-subtitle">Student Organization Role</p>
+              <ul class="detail-list">
+                <li>Collaborate with fellow executive members to plan, coordinate, and execute student-focused initiatives and events.</li>
+                <li>Contribute clear written communication, presentation support, and structured planning across team activities.</li>
+                <li>Support community engagement and foster teamwork among peers across departments.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="heading-projects">
+          <h2 class="section-heading" id="heading-projects">
+            <span class="heading-index">04 .</span>
+            <span class="heading-text">Projects</span>
+          </h2>
+          <div class="project-grid">
+            <article class="project-card project-featured">
+              <div class="project-card-top">
+                <h3 class="project-title">Blueprint Personal CV</h3>
+                <span class="project-code">PRJ-01</span>
+              </div>
+              <p class="project-desc">Responsive, print-friendly personal CV webpage crafted with semantic HTML5 and pure CSS without frameworks.</p>
+              <ul class="tool-list" aria-label="Tools used">
+                <li class="tool-badge">HTML5</li>
+                <li class="tool-badge">CSS3</li>
+                <li class="tool-badge">Grid &amp; Flexbox</li>
+              </ul>
+            </article>
+
+            <article class="project-card project-placeholder">
+              <div class="project-card-top">
+                <h3 class="project-title">Vehicle Rental System</h3>
+                <span class="project-code">PRJ-02</span>
+              </div>
+              <p class="project-desc">Manages vehicle details, rentals and customer records.</p>
+              <ul class="tool-list" aria-label="Tools used">
+                <li class="tool-badge">Python</li>
+                <li class="tool-badge">OOP</li>
+              </ul>
+            </article>
+
+            <article class="project-card project-placeholder">
+              <div class="project-card-top">
+                <h3 class="project-title">To-Do List Application</h3>
+                <span class="project-code">PRJ-03</span>
+              </div>
+              <p class="project-desc">Helps users organize and track daily tasks.</p>
+              <ul class="tool-list" aria-label="Tools used">
+                <li class="tool-badge">Python</li>
+                <li class="tool-badge">SQLite</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="heading-achievements">
+          <h2 class="section-heading" id="heading-achievements">
+            <span class="heading-index">05 .</span>
+            <span class="heading-text">Certifications &amp; Achievements</span>
+          </h2>
+          <div class="achievement-grid">
+            <article class="achievement-card">
+              <h3 class="item-title">National-Level Writer</h3>
+              <p class="item-detail">Recognized as a writer at the national level for strong storytelling, clarity, and expressive written communication.</p>
+            </article>
+            <article class="achievement-card">
+              <h3 class="item-title">Almost 29 Awards Earned</h3>
+              <p class="item-detail">Awarded nearly 29 recognitions across literary, speaking, academic, and co-curricular competitions.</p>
+            </article>
+            <article class="achievement-card">
+              <h3 class="item-title">District-Level Public Speaker</h3>
+              <p class="item-detail">Competed and recognized at the district level for confident, structured, and persuasive public speaking.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="heading-interests">
+          <h2 class="section-heading" id="heading-interests">
+            <span class="heading-index">06 .</span>
+            <span class="heading-text">Interests</span>
+          </h2>
+          <ul class="interest-list">
+            <li class="interest-item">Writing</li>
+            <li class="interest-item">Playing Chess</li>
+            <li class="interest-item">Painting</li>
+            <li class="interest-item">Traveling</li>
+          </ul>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+</body>
+</html>
