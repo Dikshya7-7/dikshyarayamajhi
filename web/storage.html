@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SEC081BCT015</title>
+  <style>
+    span { color: red; }
+  </style>
+</head>
+<body>
+  <h2>Registration Form</h2>
+
+  <form onsubmit="return validate()" novalidate>
+    Full Name: <input type="text" id="name">
+    <span id="nameError"></span><br><br>
+
+    Email: <input type="email" id="email">
+    <span id="emailError"></span><br><br>
+
+    Password: <input type="password" id="password">
+    <span id="passwordError"></span><br><br>
+
+    Confirm Password: <input type="password" id="confirm">
+    <span id="confirmError"></span><br><br>
+
+    Age: <input type="number" id="age">
+    <span id="ageError"></span><br><br>
+
+    <input type="checkbox" id="terms"> I agree to terms & conditions
+    <span id="termsError"></span><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p><span id="userError"></span>
+    <button id="clearBtn" onclick="clearUsers()" hidden>Clear All Users</button></p>
+
+  <h3>Registered Users</h3>
+  <table border="1" cellpadding="5">
+    <thead><tr><th>S.N.</th><th>Name</th><th>Email</th><th>Age</th></tr></thead>
+    <tbody id="userTable"></tbody>
+  </table>
+
+  <script>
+    let isValid;
+
+    // show message if the rule fails, otherwise clear it
+    function check(id, failed, message) {
+      document.getElementById(id).innerText = failed ? message : "";
+      if (failed) isValid = false;
+    }
+
+    // read users from localStorage
+    function getUsers() {
+      return JSON.parse(localStorage.getItem("users")) || [];
+    }
+
+    function showUsers() {
+      let table = document.getElementById("userTable");
+      table.innerHTML = "";
+      getUsers().forEach(function (user, i) {
+        let row = table.insertRow();
+        [i + 1, user.name, user.email, user.age].forEach(function (value) {
+          row.insertCell().innerText = value;
+        });
+      });
+    }
+
+    function saveUser(name, email, age) {
+      let users = getUsers();
+      let exists = users.some(u => u.email.toLowerCase() === email.toLowerCase());
+
+      document.getElementById("userError").innerText = exists ? "User already registered" : "";
+      document.getElementById("clearBtn").hidden = !exists;
+      if (exists) return;
+
+      users.push({ name: name, email: email, age: age }); // no password
+      localStorage.setItem("users", JSON.stringify(users));
+      showUsers();
+      alert("Registration successful!");
+    }
+
+    function clearUsers() {
+      localStorage.removeItem("users");
+      document.getElementById("userError").innerText = "";
+      document.getElementById("clearBtn").hidden = true;
+      showUsers();
+    }
+
+    showUsers(); // show saved users when the page opens
+
+    function validate() {
+      isValid = true;
+
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value;
+      let confirm = document.getElementById("confirm").value;
+      let age = document.getElementById("age").value;
+      let terms = document.getElementById("terms").checked;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      check("nameError", name.length < 3, "Name must be at least 3 characters");
+
+      // Validate Email
+      if (email === "") {
+        document.getElementById("emailError").innerText = "Email is required";
+        isValid = false;
+      } else if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerText = "Enter a valid email";
+        isValid = false;
+      } else {
+        document.getElementById("emailError").innerText = "";
+      }
+
+      check("passwordError", password.length < 6, "Password must be at least 6 characters");
+      check("confirmError", confirm === "" || confirm !== password, "Passwords must match");
+      check("ageError", age === "" || age < 18, "Age must be 18 or above");
+      check("termsError", !terms, "You must agree to the terms");
+
+      if (isValid) saveUser(name, email, age);
+
+      return false; // stay on the page so the table remains visible
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>YourRollNumber</title>
+  <style>
+    span { color: red; }
+  </style>
+</head>
+<body>
+  <h2>Registration Form</h2>
+
+  <form onsubmit="return validate()" novalidate>
+    Full Name: <input type="text" id="name">
+    <span id="nameError"></span><br><br>
+
+    Email: <input type="email" id="email">
+    <span id="emailError"></span><br><br>
+
+    Password: <input type="password" id="password">
+    <span id="passwordError"></span><br><br>
+
+    Confirm Password: <input type="password" id="confirm">
+    <span id="confirmError"></span><br><br>
+
+    Age: <input type="number" id="age">
+    <span id="ageError"></span><br><br>
+
+    <input type="checkbox" id="terms"> I agree to terms & conditions
+    <span id="termsError"></span><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    let isValid;
+
+    // show message if the rule fails, otherwise clear it
+    function check(id, failed, message) {
+      document.getElementById(id).innerText = failed ? message : "";
+      if (failed) isValid = false;
+    }
+
+    function validate() {
+      isValid = true;
+
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value;
+      let confirm = document.getElementById("confirm").value;
+      let age = document.getElementById("age").value;
+      let terms = document.getElementById("terms").checked;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      check("nameError", name.length < 3, "Name must be at least 3 characters");
+
+      // Validate Email
+      if (email === "") {
+        document.getElementById("emailError").innerText = "Email is required";
+        isValid = false;
+      } else if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerText = "Enter a valid email";
+        isValid = false;
+      } else {
+        document.getElementById("emailError").innerText = "";
+      }
+
+      check("passwordError", password.length < 6, "Password must be at least 6 characters");
+      check("confirmError", confirm === "" || confirm !== password, "Passwords must match");
+      check("ageError", age === "" || age < 18, "Age must be 18 or above");
+      check("termsError", !terms, "You must agree to the terms");
+
+      if (isValid) alert("Registration successful!");
+
+      return isValid; // false stops the form from submitting
+    }
+  </script>
+</body>
+</html>

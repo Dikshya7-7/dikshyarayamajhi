@@ -1,0 +1,120 @@
+app.jsx
+
+
+import "app.css"; {/*import css file*/}
+
+
+function App(){
+  let a=4
+  let b=5
+  let c="6"
+  let d="7"
+
+  return(
+    <main>
+    <div>{a+b}</div> 
+    <div style={{color:"red"}}>{a-b}</div> 
+    <div className="sub">{c+d}</div>
+    {/* use {} for value of variable */}
+
+    <div>HEllo</div>
+    <p>New Paragraph</p>
+    </main>
+  )
+}
+export default App
+
+import "app.css"; {/*import css file*/}
+// import header from "Header.jsx";
+
+function Header({c}){
+    return(
+    <div>
+    Header<br/>
+    {c}<br/>
+    </div>
+    )
+}
+
+function Footer(){
+  return(
+    <div>
+    Footer
+    </div>
+  )
+}
+
+function App(){
+  let a=4
+  let b=5
+  let c="6"
+  let d="7"
+  let t="black"
+  let s="white"
+  return(
+    <main style={{color:t,backgroundColor:s}}>
+    <div>
+    <Header c={4}/>
+    <Header c={5}/>
+    <Header/>
+    <Header/>
+    <Header/>
+    <Header/>
+    <Header/>
+    </div>
+    
+    <h1 style={{fontSize:"35px"}}>Personal Info</h1>
+    <div>
+    <p>
+    <span><b>Name</b></span>: Aman Maharjan <br/>
+    <span><b>Email</b></span>: aman.maharjan90@gmail.com<br/>
+    <span><b>Phone</b></span>: 9742500834<br/>
+    <span><b>Address</b></span>: Kupondol,Lalitpur<br/>
+    </p>
+    </div>
+    <Footer/>
+    </main>
+  )
+}
+export default App
+
+index.jsx
+
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+
+
+
+
+
+index.html
+
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Hello World</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.jsx"></script>
+  </body>
+</html>
+
+
+
+app.css
+
+
+div{
+    display: inline;
+}
+
+.sub{
+    color: red;
+}

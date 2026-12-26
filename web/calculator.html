@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YOUR_ROLL_NUMBER</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #dbeafe;
+      background-image: linear-gradient(135deg, #bfdbfe, #c7d2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .calculator {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 360px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 0;
+      color: #222;
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      padding: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      background-color: #2563eb;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    #result {
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 6px;
+      background-color: #eef2ff;
+      color: #1e293b;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      min-height: 44px;
+    }
+
+    #result.error {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>Simple Calculator</h2>
+
+    <div class="input-group">
+      <label for="num1">Number 1</label>
+      <input type="number" id="num1" placeholder="Enter first number">
+    </div>
+
+    <div class="input-group">
+      <label for="num2">Number 2</label>
+      <input type="number" id="num2" placeholder="Enter second number">
+    </div>
+
+    <div class="buttons">
+      <button type="button" onclick="calculate('add')">Add</button>
+      <button type="button" onclick="calculate('subtract')">Subtract</button>
+      <button type="button" onclick="calculate('multiply')">Multiply</button>
+      <button type="button" onclick="calculate('divide')">Divide</button>
+    </div>
+
+    <div id="result">Result will appear here.</div>
+  </div>
+
+  <script>
+    function calculate(operation) {
+      const val1 = document.getElementById("num1").value.trim();
+      const val2 = document.getElementById("num2").value.trim();
+      const resultEl = document.getElementById("result");
+
+      if (val1 === "" || val2 === "") {
+        resultEl.textContent = "Please enter both numbers.";
+        resultEl.classList.add("error");
+        return;
+      }
+
+      const num1 = Number(val1);
+      const num2 = Number(val2);
+
+      if (Number.isNaN(num1) || Number.isNaN(num2)) {
+        resultEl.textContent = "Please enter both numbers.";
+        resultEl.classList.add("error");
+        return;
+      }
+
+      resultEl.classList.remove("error");
+      let answer;
+
+      switch (operation) {
+        case "add":
+          answer = num1 + num2;
+          break;
+        case "subtract":
+          answer = num1 - num2;
+          break;
+        case "multiply":
+          answer = num1 * num2;
+          break;
+        case "divide":
+          if (num2 === 0) {
+            resultEl.textContent = "Cannot divide by zero.";
+            resultEl.classList.add("error");
+            return;
+          }
+          answer = num1 / num2;
+          break;
+        default:
+          return;
+      }
+
+      resultEl.textContent = "Result: " + answer;
+    }
+  </script>
+</body>
+</html>
