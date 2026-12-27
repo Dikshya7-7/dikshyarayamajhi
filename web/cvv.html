@@ -1,92 +1,322 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>SEC081BCT015</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dikshya Rayamajhi</title>
+  <meta name="description" content="Personal CV of Dikshya Rayamajhi, Computer Engineering student at Sagarmatha Engineering College.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <style>
-    body {
-      background-color: #e6f2ff;
-      font-family: Arial;
-      padding: 20px;
+    .section-rule {
+      border: 0;
+      height: 1px;
+      background-color: #F4CCC4;
+      margin: 1.5rem 0;
+    }
+
+    .msg-form input:focus,
+    .msg-form textarea:focus {
+      outline: none;
+      border-bottom-color: #5A6266;
+    }
+
+    .timeline-row:hover .tl-title {
+      color: #D48477;
     }
   </style>
 </head>
 <body>
+  <div class="cv-sheet">
 
-  <h2>Simple Calculator</h2>
+    <div class="banner-shapes" aria-hidden="true">
+      <div class="shape-charcoal"></div>
+      <div class="shape-peach"></div>
+    </div>
 
-  <label>Number 1:</label>
-  <input type="number" id="num1">
-  <br><br>
+    <div class="cv-grid">
 
-  <label>Number 2:</label>
-  <input type="number" id="num2">
-  <br><br>
+      <aside class="sidebar">
 
-  <button onclick="add()">Add</button>
-  <button onclick="subtract()">Subtract</button>
-  <button onclick="multiply()">Multiply</button>
-  <button onclick="divide()">Divide</button>
+        <figure class="photo-wrap" style="border-color: #F9C4BC;">
+          <img
+            src="images/imagess.jpeg"
+            alt="Dikshya Rayamajhi"
+            class="profile-photo"
+            width="164"
+            height="164"
+          >
+        </figure>
 
-  <p id="result"></p>
+        <header class="profile-header">
+          <h1 class="candidate-name">Dikshya Rayamajhi</h1>
+          <p class="candidate-role" style="color: blue; font-size: 18px; font-weight: bold;">
+    Computer Engineering Student
+</p>
+        </header>
 
-  <script>
-    function add() {
-      let n1 = document.getElementById("num1").value;
-      let n2 = document.getElementById("num2").value;
+        <hr class="section-rule">
 
-      if (n1 === "" || n2 === "") {
-        document.getElementById("result").innerHTML = "Please enter both numbers.";
-        return;
-      }
+        <section class="sb-section" aria-labelledby="heading-objective">
+          <h2 class="section-heading" id="heading-objective">Career Objective</h2>
+          <p class="objective-text">
+            Computer Engineering student at Sagarmatha Engineering College focused on Python, object-oriented programming, and web development. Seeking an internship to work on practical software projects and bring strong communication from my writing and public speaking background.
+          </p>
+        </section>
 
-      let res = Number(n1) + Number(n2);
-      document.getElementById("result").innerHTML = "Result: " + res;
-    }
+        <hr class="section-rule">
 
-    function subtract() {
-      let n1 = document.getElementById("num1").value;
-      let n2 = document.getElementById("num2").value;
+        <section class="sb-section" aria-labelledby="heading-skills">
+          <h2 class="section-heading" id="heading-skills">Skills</h2>
+          <ol class="skills-ol">
+            <li class="skill-row">
+              <span class="skill-label">Python</span>
+              <div class="skill-track" role="img" aria-label="Python 85 percent">
+                <div class="skill-fill fill-85"></div>
+              </div>
+            </li>
+            <li class="skill-row">
+              <span class="skill-label">OOP</span>
+              <div class="skill-track" role="img" aria-label="OOP 80 percent">
+                <div class="skill-fill fill-80"></div>
+              </div>
+            </li>
+            <li class="skill-row">
+              <span class="skill-label">HTML &amp; CSS</span>
+              <div class="skill-track" role="img" aria-label="HTML and CSS 80 percent">
+                <div class="skill-fill fill-80"></div>
+              </div>
+            </li>
+            <li class="skill-row">
+              <span class="skill-label">C / C++</span>
+              <div class="skill-track" role="img" aria-label="C and C++ 70 percent">
+                <div class="skill-fill fill-70"></div>
+              </div>
+            </li>
+            <li class="skill-row">
+              <span class="skill-label">Git &amp; GitHub</span>
+              <div class="skill-track" role="img" aria-label="Git and GitHub 65 percent">
+                <div class="skill-fill fill-65"></div>
+              </div>
+            </li>
+            <li class="skill-row">
+              <span class="skill-label">SQLite</span>
+              <div class="skill-track" role="img" aria-label="SQLite 65 percent">
+                <div class="skill-fill fill-65"></div>
+              </div>
+            </li>
+          </ol>
+        </section>
 
-      if (n1 === "" || n2 === "") {
-        document.getElementById("result").innerHTML = "Please enter both numbers.";
-        return;
-      }
+        <hr class="section-rule">
 
-      let res = Number(n1) - Number(n2);
-      document.getElementById("result").innerHTML = "Result: " + res;
-    }
+        <section class="sb-section" aria-labelledby="heading-contact">
+          <h2 class="section-heading" id="heading-contact">Contact</h2>
+          <address class="contact-address">
+            <ul class="contact-list">
+              <li>
+                <i class="icon-circle" aria-hidden="true">&#9742;</i>
+                <a href="tel:9813638879">9813638879</a>
+              </li>
+              <li>
+                <i class="icon-circle" aria-hidden="true">&#9993;</i>
+                <a href="mailto:rayamajhidikshya779@gmail.com">rayamajhidikshya779@gmail.com</a>
+              </li>
+              <li>
+                <i class="icon-circle icon-letters" aria-hidden="true">in</i>
+                <a href="https://www.linkedin.com/in/dikshya-rayamajhi-design/" target="_blank" rel="noopener noreferrer">linkedin.com/in/dikshya-rayamajhi-design</a>
+              </li>
+              <li>
+                <i class="icon-circle icon-letters" aria-hidden="true">gh</i>
+                <a href="https://github.com/Dikshya7-7" target="_blank" rel="noopener noreferrer">github.com/Dikshya7-7</a>
+              </li>
+              <li>
+                <i class="icon-circle" aria-hidden="true">&#8982;</i>
+                <span>Kalanki, Kathmandu</span>
+              </li>
+            </ul>
+          </address>
+        </section>
 
-    function multiply() {
-      let n1 = document.getElementById("num1").value;
-      let n2 = document.getElementById("num2").value;
+        <hr class="section-rule">
 
-      if (n1 === "" || n2 === "") {
-        document.getElementById("result").innerHTML = "Please enter both numbers.";
-        return;
-      }
+        <section class="sb-section" aria-labelledby="heading-languages">
+          <h2 class="section-heading" id="heading-languages">Languages</h2>
+          <ul class="simple-ul">
+            <li><i class="icon-dot" aria-hidden="true"></i>Nepali <span class="muted">(Native)</span></li>
+            <li><i class="icon-dot" aria-hidden="true"></i>Hindi <span class="muted">(Fluent)</span></li>
+            <li><i class="icon-dot" aria-hidden="true"></i>English <span class="muted">(Fluent)</span></li>
+          </ul>
+        </section>
 
-      let res = Number(n1) * Number(n2);
-      document.getElementById("result").innerHTML = "Result: " + res;
-    }
+        <hr class="section-rule">
 
-    function divide() {
-      let n1 = document.getElementById("num1").value;
-      let n2 = document.getElementById("num2").value;
+        <section class="sb-section" aria-labelledby="heading-hobbies">
+          <h2 class="section-heading" id="heading-hobbies">Hobbies &amp; Interests</h2>
+          <ul class="simple-ul hobby-ul">
+            <li><i class="icon-dot" aria-hidden="true"></i>Writing</li>
+            <li><i class="icon-dot" aria-hidden="true"></i>Playing Chess</li>
+            <li><i class="icon-dot" aria-hidden="true"></i>Painting</li>
+            <li><i class="icon-dot" aria-hidden="true"></i>Traveling</li>
+          </ul>
+        </section>
 
-      if (n1 === "" || n2 === "") {
-        document.getElementById("result").innerHTML = "Please enter both numbers.";
-        return;
-      }
+      </aside>
 
-      if (Number(n2) === 0) {
-        document.getElementById("result").innerHTML = "Cannot divide by zero.";
-        return;
-      }
+      <main class="main-content">
 
-      let res = Number(n1) / Number(n2);
-      document.getElementById("result").innerHTML = "Result: " + res;
-    }
-  </script>
+        <section class="main-section" aria-labelledby="heading-education">
+          <h2 class="section-heading" id="heading-education">Education</h2>
+          <table class="edu-table">
+            <thead class="sr-only">
+              <tr>
+                <th scope="col">Year of Study</th>
+                <th scope="col">School / College Name</th>
+                <th scope="col">Level</th>
+                <th scope="col">Major Subject</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="edu-year">2024 &ndash; 2026<br><span class="edu-tag">(Current)</span></td>
+                <td class="edu-school">Sagarmatha Engineering College</td>
+                <td class="edu-level">Bachelor &middot; 3rd Year</td>
+                <td class="edu-major">Computer Engineering</td>
+              </tr>
+              <tr>
+                <td class="edu-year">2022 &ndash; 2024</td>
+                <td class="edu-school">CCRC (Capital College and Research Center)</td>
+                <td class="edu-level">+2 Higher Secondary</td>
+                <td class="edu-major">Science</td>
+              </tr>
+              <tr>
+                <td class="edu-year">2012 &ndash; 2022</td>
+                <td class="edu-school">Bijeshwori Gyan Mandir Sainik Mahavidyalaya</td>
+                <td class="edu-level">School (SEE)</td>
+                <td class="edu-major">General</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
 
+        <hr class="section-rule">
+
+        <section class="main-section" aria-labelledby="heading-experience">
+          <h2 class="section-heading" id="heading-experience">Projects &amp; Experience</h2>
+          <dl class="timeline-dl">
+
+            <div class="timeline-row">
+              <div class="tl-left">PRJ &middot; 01</div>
+              <div class="tl-track" aria-hidden="true"><span class="tl-node"></span></div>
+              <div class="tl-body">
+                <dt class="tl-title">Vehicle Rental System</dt>
+                <dd class="tl-desc">Manages vehicle listings, rentals, and customer records using Python and object-oriented programming.</dd>
+                <dd class="tl-role">Role: Developer</dd>
+              </div>
+            </div>
+
+            <div class="timeline-row">
+              <div class="tl-left">PRJ &middot; 02</div>
+              <div class="tl-track" aria-hidden="true"><span class="tl-node"></span></div>
+              <div class="tl-body">
+                <dt class="tl-title">To-Do List Application</dt>
+                <dd class="tl-desc">Helps users add, organize, and track daily tasks with local SQLite storage.</dd>
+                <dd class="tl-role">Role: Developer</dd>
+              </div>
+            </div>
+
+            <div class="timeline-row">
+              <div class="tl-left">PRJ &middot; 03</div>
+              <div class="tl-track" aria-hidden="true"><span class="tl-node"></span></div>
+              <div class="tl-body">
+                <dt class="tl-title">Personal CV Webpage</dt>
+                <dd class="tl-desc">Responsive, print-friendly CV built with semantic HTML5 and pure CSS without frameworks.</dd>
+                <dd class="tl-role">Role: Designer &amp; Developer</dd>
+              </div>
+            </div>
+
+            <div class="timeline-row">
+              <div class="tl-left">Present</div>
+              <div class="tl-track" aria-hidden="true"><span class="tl-node tl-node-active"></span></div>
+              <div class="tl-body">
+                <dt class="tl-title">COESIS &mdash; Student Organization</dt>
+                <dd class="tl-desc">Coordinate college events, handle written communication, and collaborate with student teams.</dd>
+                <dd class="tl-role">Role: Executive Member</dd>
+              </div>
+            </div>
+
+          </dl>
+        </section>
+
+        <hr class="section-rule">
+
+        <section class="main-section" aria-labelledby="heading-achievements">
+          <h2 class="section-heading" id="heading-achievements">Achievements</h2>
+          <ul class="ach-list">
+            <li>
+              <i class="icon-star" aria-hidden="true">&#9733;</i>
+              <div>
+                <span class="ach-title">National-Level Writer</span>
+                <p class="ach-desc">Recognized at the national level for writing clarity and storytelling.</p>
+              </div>
+            </li>
+            <li>
+              <i class="icon-star" aria-hidden="true">&#9733;</i>
+              <div>
+                <span class="ach-title">Almost 29 Awards Earned</span>
+                <p class="ach-desc">Received across literary, speaking, and co-curricular competitions.</p>
+              </div>
+            </li>
+            <li>
+              <i class="icon-star" aria-hidden="true">&#9733;</i>
+              <div>
+                <span class="ach-title">District-Level Public Speaker</span>
+                <p class="ach-desc">Recognized at the district level for confident and structured speaking.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <hr class="section-rule form-rule">
+
+        <section class="main-section form-section" aria-labelledby="heading-form">
+          <h2 class="section-heading" id="heading-form">Send a Message</h2>
+          <form class="msg-form" action="#" method="post">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="sender-name">Name</label>
+                <input type="text" id="sender-name" name="name" placeholder="Full name" required>
+              </div>
+              <div class="form-field">
+                <label for="sender-email">Email</label>
+                <input type="email" id="sender-email" name="email" placeholder="you@example.com" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="sender-phone">Phone Number</label>
+              <input type="number" id="sender-phone" name="phone" placeholder="98XXXXXXXX" required>
+            </div>
+            <div class="form-field">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" name="message" rows="2" placeholder="Write a short message..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn" style="letter-spacing: 0.1em;">
+              Submit <i class="icon-arrow" aria-hidden="true">&#8594;</i>
+            </button>
+          </form>
+        </section>
+
+      </main>
+
+    </div>
+
+    <footer class="cv-footer">
+      <span>Dikshya Rayamajhi</span>
+      <span>Kalanki, Kathmandu &middot; 2026</span>
+    </footer>
+
+  </div>
 </body>
 </html>
